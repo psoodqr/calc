@@ -9,16 +9,17 @@
 <meta property="og:type" content="website">
 <meta property="og:title" content="자영업 무료 계산기 3종">
 <meta property="og:description" content="배달 실마진 · 알바 급여 · 손익분기(BEP). 수수료·부가세·4대보험까지 반영한 무료 계산기.">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%234a3428'/%3E%3Ctext x='50' y='68' font-size='52' text-anchor='middle' fill='%23faf7f2'%3E%F0%9F%A7%AE%3C/text%3E%3C/svg%3E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='20' fill='%234a3428'/%3E%3Cpath d='M30 36h40M30 50h40M30 64h26' stroke='white' stroke-width='7' stroke-linecap='round'/%3E%3C/svg%3E">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"자영업 무료 계산기 3종","applicationCategory":"BusinessApplication","operatingSystem":"Web","description":"배달앱 실마진 계산기, 알바 주휴수당·실수령액 계산기, 매장 손익분기점(BEP) 계산기를 한 페이지에서 제공합니다.","offers":{"@type":"Offer","price":"0","priceCurrency":"KRW"}}</script>
 <style>
 :root{
+  /* v1.5.1 — v1.4.6 따뜻한 베이지 팔레트. 1px 테두리·얕은 그림자(v1.5.0)는 그대로. */
   --bg:#faf7f2; --card:#ffffff; --ink:#2c241c; --ink2:#6f6053; --ink3:#7b6c5c;
   --line:#e8dfd2; --line2:#f2ece2; --accent:#4a3428; --accent2:#7a5c44;
   --soft:#f6efe4; --pos:#1a7a4c; --posbg:#e8f5ee; --neg:#b3382b; --negbg:#fbeceb;
   --warn:#96601a; --warnbg:#fdf3e2; --ad:#f4eee5;
-  --shadow:0 1px 2px rgba(44,36,28,.05), 0 10px 30px rgba(44,36,28,.055);
-  --radius:18px; --radius-s:12px;
+  --shadow:0 1px 2px rgba(44,36,28,.06);
+  --radius:12px; --radius-s:9px;
 }
 html[data-theme="dark"]{
   color-scheme:dark;
@@ -26,7 +27,7 @@ html[data-theme="dark"]{
   --line:#352e25; --line2:#2a241d; --accent:#e9d4ba; --accent2:#cbb094;
   --soft:#2a231b; --pos:#63d3a0; --posbg:#1c3a2c; --neg:#f09487; --negbg:#3a211d;
   --warn:#e6ad63; --warnbg:#3a2c19; --ad:#1c1813;
-  --shadow:0 1px 2px rgba(0,0,0,.3), 0 10px 30px rgba(0,0,0,.25);
+  --shadow:none;
 }
 *{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%}
@@ -49,7 +50,8 @@ a{color:inherit}
 .topbar{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 90%,transparent);backdrop-filter:saturate(140%) blur(10px);border-bottom:1px solid var(--line)}
 .topbar-in{display:flex;align-items:center;gap:10px;height:56px;min-width:0}
 .brand{display:flex;align-items:center;gap:8px;font-weight:700;font-size:15px;letter-spacing:-.02em;min-width:0;white-space:nowrap}
-.brand-mark{font-size:18px;line-height:1}
+.brand-mark{display:inline-flex;align-items:center;justify-content:center;width:22px;height:22px;flex:none;color:var(--ink)}
+.brand-mark svg{width:20px;height:20px;stroke:currentColor;fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
 .brand small{display:block;font-size:10.5px;font-weight:600;color:var(--ink3);letter-spacing:0}
 .topnav{margin-left:auto;display:flex;align-items:center;gap:8px;flex:none}
 .icon-btn{width:38px;height:38px;display:grid;place-items:center;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:12px;cursor:pointer;line-height:1;flex:none}
@@ -60,9 +62,9 @@ html:not([data-theme="dark"]) .ic-sun{display:none}
 .icon-btn:focus-visible,a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible{outline:3px solid color-mix(in srgb,var(--accent2) 55%,transparent);outline-offset:2px}
 
 /* ── 광고 자리 ── */
-.ad-slot{border:1px dashed var(--line);background:var(--ad);border-radius:var(--radius-s);display:grid;place-items:center;text-align:center;padding:14px;color:var(--ink3);font-size:12px;position:relative;margin:14px 0}
+.ad-slot{border:1px dashed var(--line);background:transparent;border-radius:var(--radius-s);display:grid;place-items:center;text-align:center;padding:7px 12px;color:var(--ink3);font-size:11px;position:relative;margin:10px 0}
 .ad-slot p{margin:0}
-.ad-slot .ad-label{position:absolute;top:6px;left:8px;font-size:10px;letter-spacing:.12em;color:var(--ink3);opacity:.75}
+.ad-slot .ad-label{position:absolute;top:5px;left:8px;font-size:9.5px;letter-spacing:.1em;color:var(--ink3);opacity:.7}
 .ad-top{min-height:66px}
 .ad-mid{min-height:92px}
 @media(min-width:768px){.ad-top{min-height:90px}}
@@ -73,20 +75,21 @@ h1{margin:0 0 8px;font-size:clamp(22px,5.2vw,32px);line-height:1.3;letter-spacin
 h1 em{font-style:normal;box-shadow:inset 0 -.42em var(--soft);color:var(--accent)}
 .intro p{margin:0;color:var(--ink2);font-size:14.5px;max-width:64ch}
 .intro b{color:var(--ink);font-weight:600}
-.intro .privacy{display:inline-flex;align-items:center;gap:5px;margin:10px 0 0;font-size:12px;color:var(--ink3);background:var(--soft);border-radius:999px;padding:4px 11px}
+.intro .privacy{display:inline-flex;align-items:center;gap:6px;margin:10px 0 0;font-size:12px;color:var(--ink3)}
+.intro .privacy svg{width:14px;height:14px;flex:none;stroke:currentColor;fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
 
 /* ── 탭 ── */
-.tabs{display:grid;grid-template-columns:repeat(3,1fr);gap:5px;padding:5px;background:var(--card);border:1px solid var(--line);border-radius:16px;box-shadow:var(--shadow);margin:16px 0 0}
-.tab{display:flex;align-items:center;justify-content:center;gap:7px;min-width:0;padding:9px 6px;border:0;border-radius:11px;background:transparent;color:var(--ink2);font:inherit;font-size:13px;font-weight:700;letter-spacing:-.02em;cursor:pointer;transition:background .15s,color .15s,transform .08s}
+.tabs{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;padding:4px;background:var(--card);border:1px solid var(--line);border-radius:10px;margin:16px 0 0}
+.tab{display:flex;align-items:center;justify-content:center;gap:7px;min-width:0;padding:9px 6px;border:0;border-radius:7px;background:transparent;color:var(--ink2);font:inherit;font-size:13px;font-weight:600;letter-spacing:-.02em;cursor:pointer;transition:background .15s,color .15s}
 .tab:hover{background:var(--soft);color:var(--ink)}
-.tab:active{transform:scale(.99)}
-.tab .t-ico{font-size:15px;line-height:1;flex:none}
+
+.tab .t-ico{flex:none;display:inline-flex;color:var(--ink3)}
+.tab .t-ico svg{width:17px;height:17px;stroke:currentColor;fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.tab[aria-selected="true"] .t-ico{color:var(--ink2)}
 .tab .t-txt{display:flex;flex-direction:column;align-items:flex-start;min-width:0;line-height:1.25}
 .tab .t-txt small{font-size:10px;font-weight:600;color:var(--ink3);letter-spacing:0;white-space:nowrap}
-.tab[aria-selected="true"]{background:var(--accent);color:#fbf7f0}
-.tab[aria-selected="true"] .t-txt small{color:color-mix(in srgb,#fbf7f0 72%,transparent)}
-html[data-theme="dark"] .tab[aria-selected="true"]{color:#231c14}
-html[data-theme="dark"] .tab[aria-selected="true"] .t-txt small{color:color-mix(in srgb,#231c14 70%,transparent)}
+.tab[aria-selected="true"]{background:var(--soft);color:var(--ink)}
+.tab[aria-selected="true"] .t-txt small{color:var(--ink3)}
 @media(max-width:429px){
   .tabs{gap:4px;padding:4px;border-radius:14px}
   .tab{flex-direction:column;gap:3px;padding:8px 4px;font-size:11.5px}
@@ -101,8 +104,7 @@ html[data-theme="dark"] .tab[aria-selected="true"] .t-txt small{color:color-mix(
 .layout{display:grid;gap:16px;align-items:start}
 @media(min-width:940px){.layout{grid-template-columns:1.04fr .96fr;gap:20px}}
 .card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:20px}
-.card h2{margin:0 0 16px;font-size:15px;font-weight:700;color:var(--ink2);letter-spacing:.01em;display:flex;align-items:center;gap:8px}
-.card h2::before{content:"";width:3px;height:14px;border-radius:2px;background:var(--accent);opacity:.55}
+.card h2{margin:0 0 16px;font-size:14.5px;font-weight:700;color:var(--ink);letter-spacing:-.01em;display:flex;align-items:center;gap:8px}
 
 /* ── 입력 ── */
 .form-grid{display:grid;gap:14px}
@@ -110,8 +112,8 @@ html[data-theme="dark"] .tab[aria-selected="true"] .t-txt small{color:color-mix(
 .field{display:grid;gap:6px;min-width:0;grid-template-columns:minmax(0,1fr)}
 .field > label{font-size:13px;font-weight:600;color:var(--ink2);display:flex;align-items:baseline;gap:6px}
 .field .req{font-size:11px;color:var(--ink3);font-weight:500}
-.input-wrap{display:flex;align-items:center;gap:8px;min-width:0;border:1px solid var(--line);background:var(--bg);border-radius:var(--radius-s);padding:0 12px;transition:border-color .15s,box-shadow .15s}
-.input-wrap:focus-within{border-color:var(--accent2);box-shadow:0 0 0 3px color-mix(in srgb,var(--accent2) 16%,transparent)}
+.input-wrap{display:flex;align-items:center;gap:8px;min-width:0;border:1px solid var(--line);background:var(--card);border-radius:var(--radius-s);padding:0 12px;transition:border-color .15s,box-shadow .15s}
+.input-wrap:focus-within{border-color:var(--accent);box-shadow:0 0 0 2px color-mix(in srgb,var(--accent) 12%,transparent)}
 .input-wrap input,.input-wrap select{flex:1 1 auto;width:100%;min-width:0;border:0;background:transparent;color:inherit;font:inherit;font-size:17px;font-weight:600;padding:11px 0;text-align:right;letter-spacing:-.02em;appearance:none;-webkit-appearance:none}
 .input-wrap select{text-align:right;text-align-last:right;background-image:none;cursor:pointer}
 .input-wrap select option{background:var(--card);color:var(--ink)}
@@ -119,7 +121,7 @@ html[data-theme="dark"] .tab[aria-selected="true"] .t-txt small{color:color-mix(
 .input-wrap .suffix{font-size:12.5px;color:var(--ink3);flex:none;min-width:12px}
 .hint{margin:0;font-size:11.5px;color:var(--ink3);line-height:1.45}
 .hint button{border:0;background:none;color:var(--accent2);font:inherit;font-size:11.5px;font-weight:700;text-decoration:underline;cursor:pointer;padding:0}
-.check{display:flex;align-items:flex-start;gap:9px;padding:11px 12px;border:1px solid var(--line);border-radius:var(--radius-s);background:var(--bg);cursor:pointer;font-size:13.5px;font-weight:500;color:var(--ink2)}
+.check{display:flex;align-items:flex-start;gap:9px;padding:11px 12px;border:1px solid var(--line);border-radius:var(--radius-s);background:var(--card);cursor:pointer;font-size:13.5px;font-weight:500;color:var(--ink2)}
 .check input{width:18px;height:18px;margin:1px 0 0;accent-color:var(--accent);flex:none}
 .check span small{display:block;font-size:11.5px;color:var(--ink3);font-weight:400;margin-top:2px}
 .grp{grid-column:1/-1;display:flex;align-items:center;gap:8px;margin:2px 0 -2px;font-size:12px;font-weight:800;color:var(--ink3);letter-spacing:.01em}
@@ -128,17 +130,17 @@ html[data-theme="dark"] .tab[aria-selected="true"] .t-txt small{color:color-mix(
 .sumline b{font-size:16px;font-weight:800;color:var(--ink);font-variant-numeric:tabular-nums}
 
 /* 급여 방식 세그먼트 */
-.seg{display:grid;grid-template-columns:1fr 1fr;gap:6px;padding:5px;background:var(--bg);border:1px solid var(--line);border-radius:14px}
+.seg{display:grid;grid-template-columns:1fr 1fr;gap:4px;padding:4px;background:var(--card);border:1px solid var(--line);border-radius:9px}
 .seg label{position:relative;cursor:pointer}
 .seg input{position:absolute;opacity:0;inset:0;width:100%;height:100%;margin:0;cursor:pointer}
-.seg span{display:block;text-align:center;padding:10px 6px;border-radius:10px;font-size:13.5px;font-weight:700;color:var(--ink2);transition:background .15s,color .15s}
+.seg span{display:block;text-align:center;padding:9px 6px;border-radius:6px;font-size:13.5px;font-weight:600;color:var(--ink2);transition:background .15s,color .15s}
 .seg input:checked + span{background:var(--accent);color:#fbf7f0}
 html[data-theme="dark"] .seg input:checked + span{color:#231c14}
 .seg input:focus-visible + span{outline:3px solid color-mix(in srgb,var(--accent2) 55%,transparent);outline-offset:2px}
 .seg small{display:block;font-size:10.5px;font-weight:600;opacity:.75;margin-top:1px}
 .seg.seg3{grid-template-columns:repeat(3,1fr)}
 .seg.seg3 span{padding:10px 4px;font-size:13px}
-.vat-info{margin:12px 0 0;padding:11px 13px;border-radius:var(--radius-s);background:var(--soft);border:1px solid var(--line);font-size:12.5px;color:var(--ink2)}
+.vat-info{margin:12px 0 0;padding:11px 13px;border-radius:var(--radius-s);background:var(--card);border:1px solid var(--line);font-size:12.5px;color:var(--ink2)}
 .vat-info .row{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:2px 10px;line-height:1.75}
 .vat-info .row span{flex:1 1 auto;min-width:0}
 .vat-info .row b{text-align:right;white-space:normal;overflow-wrap:anywhere}
@@ -146,7 +148,7 @@ html[data-theme="dark"] .seg input:checked + span{color:#231c14}
 .vat-info .hint{margin-top:7px;font-size:11px}
 .vat-info[hidden]{display:none}
 
-details.adv{margin-top:4px;border:1px solid var(--line);border-radius:var(--radius-s);background:var(--bg);padding:0 12px}
+details.adv{margin-top:4px;border:1px solid var(--line);border-radius:var(--radius-s);background:var(--card);padding:0 12px}
 details.adv summary{cursor:pointer;font-size:12.5px;font-weight:700;color:var(--ink2);padding:11px 0;list-style:none}
 details.adv summary::-webkit-details-marker{display:none}
 details.adv summary::before{content:"▸ ";color:var(--ink3)}
@@ -165,13 +167,13 @@ details.adv .adv-body{padding:2px 0 14px;display:grid;gap:12px}
 .hero-v.is-neg{color:var(--neg)}
 .hero-v.is-pos{color:var(--ink)}
 .hero-meta{margin:8px 0 0;display:flex;gap:8px;justify-content:center;align-items:center;flex-wrap:wrap;font-size:12.5px;color:var(--ink3)}
-.pill{display:inline-block;padding:3px 10px;border-radius:999px;background:var(--soft);color:var(--accent);font-weight:700;font-size:12px}
-.pill.pos{background:var(--posbg);color:var(--pos)}
-.pill.warn{background:var(--warnbg);color:var(--warn)}
-.pill.neg{background:var(--negbg);color:var(--neg)}
-.notice{margin:14px 0 0;padding:11px 13px;border-radius:var(--radius-s);font-size:13px;line-height:1.5;background:var(--negbg);color:var(--neg);border:1px solid color-mix(in srgb,var(--neg) 22%,transparent)}
-.notice.warn{background:var(--warnbg);color:var(--warn);border-color:color-mix(in srgb,var(--warn) 22%,transparent)}
-.notice.ok{background:var(--posbg);color:var(--pos);border-color:color-mix(in srgb,var(--pos) 20%,transparent)}
+.pill{display:inline-block;padding:2px 8px;border:1px solid var(--line);border-radius:5px;background:var(--card);color:var(--ink2);font-weight:600;font-size:12px}
+.pill.pos{color:var(--pos)}
+.pill.warn{color:var(--warn)}
+.pill.neg{color:var(--neg)}
+.notice{margin:14px 0 0;padding:11px 13px;border-radius:var(--radius-s);font-size:13px;line-height:1.5;background:var(--card);color:var(--neg);border:1px solid var(--line)}
+.notice.warn{color:var(--warn)}
+.notice.ok{color:var(--pos)}
 .notice b{font-weight:800}
 
 table.breakdown{width:100%;border-collapse:collapse;margin:14px 0 0;font-size:14px;font-variant-numeric:tabular-nums}
@@ -200,7 +202,7 @@ table.breakdown tr:last-child th,table.breakdown tr:last-child td{border-bottom:
 
 /* KPI 2×2 */
 .kpi{margin:14px 0 0;display:grid;grid-template-columns:1fr 1fr;gap:8px}
-.kpi > div{background:var(--bg);border:1px solid var(--line);border-radius:var(--radius-s);padding:10px 12px;display:grid;gap:2px;min-width:0}
+.kpi > div{background:var(--card);border:1px solid var(--line);border-radius:var(--radius-s);padding:10px 12px;display:grid;gap:2px;min-width:0}
 .kpi span{font-size:11.5px;color:var(--ink3);line-height:1.35}
 .kpi b{font-size:15px;font-weight:700;font-variant-numeric:tabular-nums}
 .kpi b.is-neg{color:var(--neg)}
@@ -210,7 +212,7 @@ table.breakdown tr:last-child th,table.breakdown tr:last-child td{border-bottom:
 .compare{margin:18px 0 0}
 .compare h3{margin:0 0 8px;font-size:13px;font-weight:700;color:var(--ink2)}
 .table-scroll{width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch;border-radius:var(--radius-s)}
-table.cmp{width:100%;border-collapse:collapse;font-size:12.5px;font-variant-numeric:tabular-nums;background:var(--bg);border-radius:var(--radius-s);overflow:hidden}
+table.cmp{width:100%;border-collapse:collapse;font-size:12.5px;font-variant-numeric:tabular-nums;background:var(--card);border-radius:var(--radius-s);overflow:hidden}
 table.cmp th,table.cmp td{padding:9px 10px;border-bottom:1px solid var(--line2);text-align:right;white-space:nowrap}
 table.cmp thead th{font-size:11.5px;color:var(--ink3);font-weight:700;background:var(--soft)}
 table.cmp th:first-child,table.cmp td:first-child{text-align:left;font-weight:500;color:var(--ink2)}
@@ -224,7 +226,7 @@ table.scen tbody tr.is-active th,table.scen tbody tr.is-active td{background:var
 
 /* 버튼 */
 .actions{display:flex;gap:8px;margin:18px 0 0}
-.btn{flex:1;display:inline-flex;align-items:center;justify-content:center;gap:6px;padding:12px 14px;border-radius:var(--radius-s);border:1px solid var(--line);background:var(--card);color:var(--ink);font:inherit;font-size:14px;font-weight:700;cursor:pointer;transition:transform .08s,border-color .15s,background .15s}
+.btn{flex:1;display:inline-flex;align-items:center;justify-content:center;gap:6px;padding:11px 14px;border-radius:8px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:inherit;font-size:14px;font-weight:600;cursor:pointer;transition:border-color .15s,background .15s}
 .btn:hover{border-color:var(--accent2)}
 .btn:active{transform:scale(.985)}
 .btn.primary{background:var(--accent);border-color:var(--accent);color:#fbf7f0}
@@ -232,27 +234,26 @@ html[data-theme="dark"] .btn.primary{color:#231c14}
 .btn.primary:hover{filter:brightness(1.06)}
 
 /* ── CTA 배너 ── */
-.cta{margin:20px 0 0;border:1px solid color-mix(in srgb,var(--accent2) 45%,var(--line));border-radius:var(--radius);background:linear-gradient(135deg,var(--soft) 0%,var(--card) 78%);box-shadow:var(--shadow);padding:20px 22px;display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+.cta{margin:20px 0 0;border:1px solid var(--line);border-radius:var(--radius);background:var(--card);padding:20px 22px;display:flex;align-items:center;gap:16px;flex-wrap:wrap}
 .cta-body{flex:1 1 280px;min-width:0}
-.cta-k{margin:0 0 5px;font-size:10.5px;letter-spacing:.14em;font-weight:800;color:var(--accent2);text-transform:uppercase}
-.cta-h{margin:0;font-size:clamp(16px,3.6vw,20px);font-weight:800;letter-spacing:-.03em;line-height:1.38;color:var(--ink)}
+.cta-k{margin:0 0 6px;font-size:11px;letter-spacing:.04em;font-weight:700;color:var(--ink3)}
+.cta-h{margin:0;font-size:clamp(16px,3.6vw,19px);font-weight:700;letter-spacing:-.02em;line-height:1.4;color:var(--ink)}
 .cta-p{margin:6px 0 0;font-size:12.5px;color:var(--ink2);line-height:1.55}
-.cta-btn{flex:none;display:inline-flex;align-items:center;gap:7px;padding:13px 20px;border-radius:999px;background:var(--accent);color:#fbf7f0;font-size:14px;font-weight:800;text-decoration:none;letter-spacing:-.02em;box-shadow:0 6px 18px rgba(44,36,28,.18);transition:transform .08s,filter .15s}
+.cta-btn{flex:none;display:inline-flex;align-items:center;gap:7px;padding:11px 18px;border-radius:8px;background:var(--accent);color:#fbf7f0;font-size:14px;font-weight:700;text-decoration:none;letter-spacing:-.01em;transition:background .15s}
 html[data-theme="dark"] .cta-btn{color:#231c14}
-.cta-btn:hover{filter:brightness(1.08)}
-.cta-btn:active{transform:scale(.985)}
+.cta-btn:hover{background:var(--accent2)}
 @media(max-width:559px){
   .cta{padding:16px 16px 18px;gap:12px}
   .cta-btn{width:100%;justify-content:center}
 }
 
 /* 제휴 배너 자리 */
-.partner{margin:14px 0;border:1px solid var(--line);border-radius:var(--radius);background:var(--card);padding:16px 18px;display:flex;gap:14px;align-items:center;flex-wrap:wrap;box-shadow:var(--shadow)}
+.partner{margin:14px 0;border:1px dashed var(--line);border-radius:var(--radius);background:transparent;padding:16px 18px;display:flex;gap:14px;align-items:center;flex-wrap:wrap}
 .partner .p-txt{flex:1;min-width:200px}
 .partner .p-k{font-size:10px;letter-spacing:.12em;color:var(--ink3);margin:0 0 4px;text-transform:uppercase}
 .partner strong{display:block;font-size:15px;font-weight:700;letter-spacing:-.02em}
 .partner p{margin:3px 0 0;font-size:12.5px;color:var(--ink2)}
-.partner .p-btn{padding:9px 16px;border-radius:999px;border:1px dashed var(--line);color:var(--ink3);font-size:12.5px;font-weight:700;background:var(--ad)}
+.partner .p-btn{padding:8px 14px;border-radius:6px;border:1px solid var(--line);color:var(--ink3);font-size:12.5px;font-weight:600;background:var(--card)}
 
 /* 안내 */
 .notes{margin:10px 0 0;font-size:12.5px;color:var(--ink3);line-height:1.7}
@@ -264,9 +265,9 @@ html[data-theme="dark"] .cta-btn{color:#231c14}
 .notes summary{cursor:pointer;font-size:12.5px;font-weight:700;color:var(--ink2)}
 .notes .formula{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:11.5px;line-height:1.8;color:var(--ink2);margin:8px 0 0;white-space:pre-wrap;word-break:break-word}
 .rateline{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0 0;padding:0;list-style:none}
-.rateline li{font-size:11.5px;color:var(--ink2);background:var(--soft);border-radius:999px;padding:3px 9px;font-weight:600}
+.rateline li{font-size:11.5px;color:var(--ink2);background:var(--card);border:1px solid var(--line);border-radius:5px;padding:2px 8px;font-weight:600}
 .xlinks{display:flex;flex-wrap:wrap;align-items:center;gap:7px;margin:14px 0 0;font-size:12px;color:var(--ink3)}
-.xlinks a{display:inline-flex;align-items:center;gap:4px;padding:6px 12px;border:1px solid var(--line);border-radius:999px;background:var(--card);color:var(--ink2);text-decoration:none;font-weight:700;font-size:12px}
+.xlinks a{display:inline-flex;align-items:center;gap:4px;padding:6px 12px;border:1px solid var(--line);border-radius:6px;background:var(--card);color:var(--ink2);text-decoration:none;font-weight:600;font-size:12px}
 .xlinks a:hover{border-color:var(--accent2);color:var(--ink)}
 
 footer.foot{margin:22px 0 0;border-top:1px solid var(--line);padding:18px 0 30px;font-size:12px;color:var(--ink3);display:flex;gap:10px 14px;flex-wrap:wrap;justify-content:space-between}
@@ -274,7 +275,7 @@ footer.foot nav{display:flex;gap:12px;flex-wrap:wrap}
 footer.foot a{color:var(--ink2);text-decoration:none;border-bottom:1px solid var(--line)}
 footer.foot a:hover{color:var(--ink)}
 
-.toast{position:fixed;left:50%;bottom:26px;transform:translate(-50%,20px);background:var(--accent);color:#fbf7f0;padding:11px 18px;border-radius:999px;font-size:13px;font-weight:700;opacity:0;pointer-events:none;transition:opacity .2s,transform .2s;z-index:60;box-shadow:0 8px 24px rgba(0,0,0,.22);max-width:calc(100% - 32px);text-align:center}
+.toast{position:fixed;left:50%;bottom:26px;transform:translate(-50%,20px);background:var(--accent);color:#fbf7f0;padding:10px 16px;border-radius:8px;font-size:13px;font-weight:600;opacity:0;pointer-events:none;transition:opacity .2s,transform .2s;z-index:60;box-shadow:0 8px 20px rgba(20,23,27,.16);max-width:calc(100% - 32px);text-align:center}
 html[data-theme="dark"] .toast{color:#231c14}
 .toast.show{opacity:1;transform:translate(-50%,0)}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
@@ -285,7 +286,7 @@ html[data-theme="dark"] .toast{color:#231c14}
 
 <header class="topbar">
   <div class="wrap topbar-in">
-    <div class="brand"><span class="brand-mark" aria-hidden="true">🧮</span><span>자영업 계산기<small>무료 3종</small></span></div>
+    <div class="brand"><span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 7.5h8"/><path d="M8 12h.01M12 12h.01M16 12h.01M8 16h.01M12 16h.01M16 16h.01"/></svg></span><span>자영업 계산기<small>무료 3종</small></span></div>
     <nav class="topnav" aria-label="화면 설정">
       <button id="theme-btn" class="icon-btn" type="button" aria-label="다크 모드로 전환" aria-pressed="false">
         <svg class="ic-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 13.2A8.2 8.2 0 0 1 10.8 3.5a8.5 8.5 0 1 0 9.7 9.7z"/></svg>
@@ -306,22 +307,22 @@ html[data-theme="dark"] .toast{color:#231c14}
 
 <main id="main" class="wrap">
   <section class="intro">
-    <h1>사장님 계산, <em>한 페이지에서</em></h1>
-    <p>배달은 남는 게 있는지, 알바 급여는 얼마인지, <b>손익분기 매출</b>은 얼마인지. 숫자만 넣으면 바로 나옵니다. 세 계산기 모두 설치·회원가입 없이 무료입니다.</p>
-    <p class="privacy"><span aria-hidden="true">🔒</span> 입력한 숫자는 서버로 전송되지 않습니다 (이 페이지 안에서만 계산)</p>
+    <h1>매장 계산 세 가지를 <em>한 화면에서</em></h1>
+    <p>배달은 남는 게 있는지, 알바 급여는 얼마인지, <b>손익분기 매출</b>은 얼마인지. 숫자를 넣으면 계산됩니다. 세 계산기 모두 설치·회원가입 없이 무료입니다.</p>
+    <p class="privacy"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>입력한 숫자는 서버로 전송되지 않습니다 (이 페이지 안에서만 계산)</p>
   </section>
 
   <div class="tabs" role="tablist" aria-label="계산기 선택">
     <button class="tab" role="tab" id="tab-delivery" aria-controls="panel-delivery" aria-selected="true" data-tab="delivery">
-      <span class="t-ico" aria-hidden="true">🛵</span>
+      <span class="t-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 8h14l-1 12H6L5 8z"/><path d="M9 8V6.5a3 3 0 0 1 6 0V8"/></svg></span>
       <span class="t-txt"><b>배달 실마진</b><small>건당 남는 돈</small></span>
     </button>
     <button class="tab" role="tab" id="tab-wage" aria-controls="panel-wage" aria-selected="false" tabindex="-1" data-tab="wage">
-      <span class="t-ico" aria-hidden="true">🧾</span>
+      <span class="t-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="13" rx="2"/><path d="M3 10.5h18"/><circle cx="16.5" cy="14.8" r="1.3"/></svg></span>
       <span class="t-txt"><b>알바 급여</b><small>주휴수당·실수령</small></span>
     </button>
     <button class="tab" role="tab" id="tab-bep" aria-controls="panel-bep" aria-selected="false" tabindex="-1" data-tab="bep">
-      <span class="t-ico" aria-hidden="true">📉</span>
+      <span class="t-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 4v16h16"/><path d="M7.5 15l4-4.5 3 3L20 7"/></svg></span>
       <span class="t-txt"><b>손익분기(BEP)</b><small>월 고정비 기준</small></span>
     </button>
   </div>
@@ -363,7 +364,7 @@ html[data-theme="dark"] .toast{color:#231c14}
             <label class="check" for="a-appvat">
               <input id="a-appvat" type="checkbox" checked>
               <span>앱 수수료에 부가세 10%가 따로 붙습니다
-                <small>수수료를 부가세 별도로 고지하는 계약이면 체크하세요. 체크 시 수수료가 10% 늘어납니다.</small>
+                <small>수수료를 부가세 별도로 고지하는 계약이면 체크하세요.</small>
               </span>
             </label>
           </div>
@@ -372,7 +373,7 @@ html[data-theme="dark"] .toast{color:#231c14}
             <label class="check" for="a-feevat">
               <input id="a-feevat" type="checkbox" checked>
               <span>결제 수수료·배달비에도 부가세 10%가 따로 붙습니다
-                <small>배민·쿠팡이츠는 중개이용료·결제정산이용료·점주부담 배달비를 모두 부가세 별도로 청구합니다. 체크하면 통장에서 실제로 빠지는 금액(부가세 포함)으로 계산합니다.</small>
+                <small>배민·쿠팡이츠는 배달비까지 부가세 별도로 청구합니다.</small>
               </span>
             </label>
           </div>
@@ -513,6 +514,8 @@ html[data-theme="dark"] .toast{color:#231c14}
 
     <section class="notes" aria-labelledby="a-n-head">
       <h2 id="a-n-head">계산 기준</h2>
+      <details class="basis">
+        <summary>계산 기준 · 한계 펼쳐 보기</summary>
       <ul>
         <li><b>부가세</b>: 과세사업자는 판매가에 부가세 10%가 포함된 것으로 보고 <b>판매가 ÷ 11</b>을 뗍니다. 간이과세자는 업종별 부가가치율 × 10%(매출의 1.5~4%)를 실효 부가세율로 넣어 계산하고, 면세사업자만 '면세'를 고르세요.</li>
         <li><b>수수료·배달비 부가세</b>: 배민·쿠팡이츠 등은 중개이용료·결제정산이용료·점주부담 배달비를 모두 부가세 별도로 청구합니다. 체크하면 통장에서 실제로 빠지는 금액(부가세 포함)으로 계산하고, 표에 부가세를 한 줄로 따로 보여 줍니다.</li>
@@ -523,6 +526,7 @@ html[data-theme="dark"] .toast{color:#231c14}
         <li>배달비·포장비·원가는 1건당 금액입니다. 인건비, 임대료, 앱 광고비는 포함되지 않습니다 — 고정비는 <b>손익분기(BEP)</b> 탭에서 계산하세요.</li>
         <li>이 계산기는 참고용입니다. 실제 정산 금액은 앱 정산서와 세무 자료로 확인하세요.</li>
       </ul>
+      </details>
       <details>
         <summary>계산식 보기</summary>
         <p class="formula">부가세   = 과세: 판매가 ÷ 11 · 간이: 판매가 × 실효율 · 면세: 0
@@ -539,8 +543,6 @@ html[data-theme="dark"] .toast{color:#231c14}
   단, 분모가 0 이하면 어떤 가격으로도 목표 마진에 도달할 수 없음</p>
       </details>
     </section>
-
-    <p class="xlinks">이어서 계산 → <a href="#wage" data-goto="wage">알바 주휴수당·실수령액</a><a href="#bep" data-goto="bep">매장 손익분기(BEP)</a></p>
   </section>
 
   <!-- ══════════════════════ ② 알바 주휴수당·실수령액 ══════════════════════ -->
@@ -705,6 +707,8 @@ html[data-theme="dark"] .toast{color:#231c14}
 
     <section class="notes" aria-labelledby="b-n-head">
       <h2 id="b-n-head">계산 기준 (2026년)</h2>
+      <details class="basis">
+        <summary>계산 기준 · 한계 펼쳐 보기</summary>
       <ul class="rateline" aria-label="적용 요율">
         <li>국민연금 4.75%</li><li>건강보험 3.595%</li><li>장기요양 건보료의 13.14%</li><li>고용보험 0.9%</li><li>최저임금 10,320원</li>
       </ul>
@@ -717,6 +721,7 @@ html[data-theme="dark"] .toast{color:#231c14}
         <li>산재보험·고용안정 분담금은 사업주 부담이라 근로자 공제에 넣지 않았습니다. 연장·야간·휴일 수당, 식대·교통비 같은 비과세 항목은 반영되지 않습니다.</li>
         <li>이 계산기는 참고용입니다. 실제 급여·공제는 근로계약서와 급여명세서로 확인하세요.</li>
       </ul>
+      </details>
       <details>
         <summary>계산식 보기</summary>
         <p class="formula">주휴시간 = min(주 소정근로시간, 40) ÷ 40 × 8        (주 15시간 이상인 주)
@@ -734,8 +739,6 @@ html[data-theme="dark"] .toast{color:#231c14}
 3.3% 모드: 소득세 3% + 지방소득세 0.3%, 주휴수당 없음</p>
       </details>
     </section>
-
-    <p class="xlinks">이어서 계산 → <a href="#delivery" data-goto="delivery">배달앱 실마진</a><a href="#bep" data-goto="bep">매장 손익분기(BEP)</a></p>
   </section>
 
   <!-- ══════════════════════ ③ 손익분기점 (BEP) ══════════════════════ -->
@@ -887,6 +890,8 @@ html[data-theme="dark"] .toast{color:#231c14}
 
     <section class="notes" aria-labelledby="c-n-head">
       <h2 id="c-n-head">계산 기준</h2>
+      <details class="basis">
+        <summary>계산 기준 · 한계 펼쳐 보기</summary>
       <ul>
         <li><b>매출 기준</b>: 객단가는 보통 부가세가 포함된 소비자가입니다. '부가세 포함'을 고르면 매출 부가세(매출의 1/11 = 9.1%)를 변동비로 넣어, 통장에 찍히는 실매출 기준 손익분기를 계산합니다. 공급가액으로 보고 싶으면 '부가세 제외'를 고르세요.</li>
         <li><b>손익분기 매출</b> = 월 고정비 ÷ 공헌이익률. 공헌이익률 = 1 − 변동비율(재료 원가율 + 기타 변동비율 + 매출 부가세).</li>
@@ -896,6 +901,7 @@ html[data-theme="dark"] .toast{color:#231c14}
         <li>소득세는 포함하지 않은 <b>세전 기준</b>입니다. 배달 수수료처럼 매출에 비례하는 비용은 기타 변동비율에 넣으세요.</li>
         <li>이 계산기는 참고용입니다. 실제 손익은 장부·세무 자료로 확인하세요.</li>
       </ul>
+      </details>
       <details>
         <summary>계산식 보기</summary>
         <p class="formula">월 고정비 = 임대료 + 인건비 + 관리비 + 대출이자 + 통신·구독 + 고정 기타
@@ -909,8 +915,6 @@ html[data-theme="dark"] .toast{color:#231c14}
 예상 순이익   = 매출 × 공헌이익률 − 월 고정비</p>
       </details>
     </section>
-
-    <p class="xlinks">이어서 계산 → <a href="#delivery" data-goto="delivery">배달앱 실마진</a><a href="#wage" data-goto="wage">알바 주휴수당·실수령액</a></p>
   </section>
 
   <!-- [광고 자리 2] 본문 중간 ── 애드센스 반응형 광고 코드를 이 div 안에 넣으세요. -->
@@ -923,17 +927,17 @@ html[data-theme="dark"] .toast{color:#231c14}
        유료 웹툴 주소: https://maejangtool.pages.dev/ (2026.12 Cloudflare Pages 이전) -->
   <aside class="cta" id="cta-main" aria-label="매장 통합 관리툴 안내">
     <div class="cta-body">
-      <p class="cta-k">매장 운영 한 번에</p>
-      <p class="cta-h">공지·발주·재고·보건증까지 한 번에! 매장 통합 관리툴 보러가기</p>
-      <p class="cta-p">알바 공지와 근무표, 발주·재고 수량, 보건증 만료 알림까지 한 화면에서 관리하는 유료 웹툴입니다. 계산기로 숫자 확인하고, 매장 일은 한 곳에서 끝내세요.</p>
+      <p class="cta-k">매장 통합 관리툴</p>
+      <p class="cta-h">공지·발주·재고·보건증을 한 화면에서 관리합니다</p>
+      <p class="cta-p">알바 공지와 근무표, 발주·재고 수량, 보건증 만료 알림을 한 곳에서 관리하는 유료 웹툴입니다. 계산으로 숫자를 확인한 뒤 매장 업무는 이 화면에서 이어서 하세요.</p>
     </div>
-    <a class="cta-btn" href="https://maejangtool.pages.dev/" target="_blank" rel="noopener" data-link="cta-main">통합 관리툴 보러가기 <span aria-hidden="true">→</span></a>
+    <a class="cta-btn" href="https://maejangtool.pages.dev/" target="_blank" rel="noopener" data-link="cta-main">통합 관리툴 보러가기</a>
   </aside>
 
   <!-- 제휴 배너 자리 ── 제휴 링크(배달앱 수수료 비교·카드 단말기 견적 등)를 넣는 자리 -->
   <aside class="partner" aria-label="제휴 배너 자리">
     <div class="p-txt">
-      <p class="p-k">Partner</p>
+      <p class="p-k">제휴</p>
       <strong>제휴 배너 자리</strong>
       <p>예: 배달앱 수수료 비교, 카드 단말기 견적, 식자재 도매몰, 급여일 대출 — 제휴 링크를 넣는 자리입니다.</p>
     </div>
@@ -948,7 +952,7 @@ html[data-theme="dark"] .toast{color:#231c14}
       <a href="#bep" data-goto="bep">손익분기(BEP)</a>
       <a href="https://maejangtool.pages.dev/" target="_blank" rel="noopener" data-link="cta-footer">매장 통합 관리툴</a>
     </nav>
-    <span>기준 2026.12 · 참고용 계산기 · 입력값은 전송되지 않습니다</span>
+    <span>v1.5.1 · 기준 2026.12 · 참고용 계산기 · 입력값은 전송되지 않습니다</span>
   </footer>
 </main>
 
